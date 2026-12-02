@@ -1,29 +1,24 @@
-import React, { useState } from "react";
+import { useEffect, useCallback, useState } from "react";
 
 const useKeyPress = function (targetKey) {
   const [keyPressed, setKeyPressed] = useState(false);
 
-  function downHandler({ key }) {
-    if (key === targetKey) {
-      setKeyPressed(true);
-    }
-  }
+  const downHandler = useCallback(({ key }) => {
+    if (key === targetKey) setKeyPressed(true);
+  }, [targetKey]);
 
-  const upHandler = ({ key }) => {
-    if (key === targetKey) {
-      setKeyPressed(false);
-    }
-  };
+  const upHandler = useCallback(({ key }) => {
+    if (key === targetKey) setKeyPressed(false);
+  }, [targetKey]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     document.addEventListener("keydown", downHandler);
     document.addEventListener("keyup", upHandler);
-
     return () => {
       document.removeEventListener("keydown", downHandler);
       document.removeEventListener("keyup", upHandler);
     };
-  });
+  }, [downHandler, upHandler]);
 
   return keyPressed;
 };

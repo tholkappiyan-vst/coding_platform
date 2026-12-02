@@ -1,5 +1,5 @@
 {
-  "name": "editerandcompiler",
+  "name": "sodak-coding-platform",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,12 +11,14 @@
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
+    "@supabase/supabase-js": "^2.117.3",
     "axios": "^1.20.0",
     "monaco-themes": "^0.4.8",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-select": "^5.10.2",
-    "react-toastify": "^11.1.0"
+    "react-toastify": "^11.1.0",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",

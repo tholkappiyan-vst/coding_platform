@@ -1,9 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://resume-sandlot-yiddish.ngrok-free.dev",
+  baseURL: "/judge0",
   timeout: 10000,
-  headers: { "ngrok-skip-browser-warning": "true" },
 });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
